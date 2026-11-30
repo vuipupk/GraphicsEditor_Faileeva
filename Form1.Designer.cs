@@ -157,6 +157,7 @@
             this.rbEllipse.TabIndex = 3;
             this.rbEllipse.Text = "Эллипс";
             this.rbEllipse.UseVisualStyleBackColor = true;
+            this.rbEllipse.CheckedChanged += new System.EventHandler(this.Tool_CheckedChanged);
             // 
             // rbRect
             // 
@@ -167,6 +168,7 @@
             this.rbRect.TabIndex = 2;
             this.rbRect.Text = "Прямоугольник";
             this.rbRect.UseVisualStyleBackColor = true;
+            this.rbRect.CheckedChanged += new System.EventHandler(this.Tool_CheckedChanged);
             // 
             // rbLine
             // 
@@ -177,6 +179,7 @@
             this.rbLine.TabIndex = 1;
             this.rbLine.Text = "Линия";
             this.rbLine.UseVisualStyleBackColor = true;
+            this.rbLine.CheckedChanged += new System.EventHandler(this.Tool_CheckedChanged);
             // 
             // rbPencil
             // 
@@ -189,6 +192,7 @@
             this.rbPencil.TabStop = true;
             this.rbPencil.Text = "Карандаш";
             this.rbPencil.UseVisualStyleBackColor = true;
+            this.rbPencil.CheckedChanged += new System.EventHandler(this.Tool_CheckedChanged);
             // 
             // Form1
             // 
