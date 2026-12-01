@@ -81,6 +81,7 @@
             this.btnSave.TabIndex = 4;
             this.btnSave.Text = "Сохранить";
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnClear
             // 
@@ -90,6 +91,7 @@
             this.btnClear.TabIndex = 3;
             this.btnClear.Text = "Очистить холст";
             this.btnClear.UseVisualStyleBackColor = true;
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
             // numThickness
             // 
@@ -147,6 +149,7 @@
             this.rbEraser.TabIndex = 4;
             this.rbEraser.Text = "Ластик";
             this.rbEraser.UseVisualStyleBackColor = true;
+            this.rbEraser.CheckedChanged += new System.EventHandler(this.Tool_CheckedChanged);
             // 
             // rbEllipse
             // 

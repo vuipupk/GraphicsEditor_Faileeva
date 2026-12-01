@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 using GraphicsEditor.Tools;
 
@@ -36,7 +37,6 @@ namespace GraphicsEditor
             _tempGraphics.Clear(Color.Transparent);
 
             pictureBox1.Image = _mainBitmap;
-
             btnColor.BackColor = Color.Black;
         }
 
@@ -71,8 +71,13 @@ namespace GraphicsEditor
                     case "rbLine": _currentTool = new LineTool(); break;
                     case "rbRect": _currentTool = new RectangleTool(); break;
                     case "rbEllipse": _currentTool = new EllipseTool(); break;
+                    case "rbEraser": _currentTool = new EraserTool(); break;
                 }
-                _currentTool.ToolColor = btnColor.BackColor;
+
+                if (!(_currentTool is EraserTool))
+                {
+                    _currentTool.ToolColor = btnColor.BackColor;
+                }
                 _currentTool.ToolThickness = (int)numThickness.Value;
             }
         }
@@ -91,7 +96,7 @@ namespace GraphicsEditor
             {
                 _currentTool.OnMouseMove(e);
 
-                if (_currentTool is PencilTool)
+                if (_currentTool is PencilTool || _currentTool is EraserTool)
                 {
                     _currentTool.Draw(_mainGraphics);
                     pictureBox1.Invalidate();
@@ -117,7 +122,7 @@ namespace GraphicsEditor
             {
                 _currentTool.OnMouseUp(e);
 
-                if (!(_currentTool is PencilTool))
+                if (!(_currentTool is PencilTool) && !(_currentTool is EraserTool))
                 {
                     _currentTool.Draw(_mainGraphics);
                 }
@@ -126,9 +131,26 @@ namespace GraphicsEditor
                 pictureBox1.Invalidate();
             }
         }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            _mainGraphics.Clear(Color.White);
+            pictureBox1.Invalidate();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "PNG Image|*.png|JPEG Image|*.jpg";
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    _mainBitmap.Save(sfd.FileName);
+                }
+            }
+        }
     }
 }
-
 
 
 
